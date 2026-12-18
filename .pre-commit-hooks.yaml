@@ -1,0 +1,7 @@
+- id: mcpvet-check
+  name: mcpvet MCP security & schema check
+  description: Run static security, schema contract, config hygiene, and token-budget checks on MCP files.
+  entry: mcpvet check
+  language: python
+  types_or: [python, json]
+  pass_filenames: true

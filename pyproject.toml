@@ -1,0 +1,89 @@
+[build-system]
+requires = ["setuptools>=77.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcpvet"
+version = "0.1.0"
+description = "Zero-dependency static analyzer, security scanner, schema linter, context-budget auditor, and runtime guard for MCP servers and AI tools."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+  { name = "mcpvet contributors" },
+]
+keywords = [
+  "mcp",
+  "model-context-protocol",
+  "security",
+  "linter",
+  "static-analysis",
+  "sarif",
+  "json-schema",
+  "ai-agents",
+  "claude",
+  "llm-tools",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Framework :: Pytest",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+  "Topic :: Software Development :: Testing",
+  "Typing :: Typed",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0",
+  "mypy>=1.10",
+  "ruff>=0.6",
+  "build>=1.2",
+]
+
+[project.scripts]
+mcpvet = "mcpvet.cli:main"
+
+[project.entry-points."pytest11"]
+mcpvet = "mcpvet.pytest_plugin"
+
+[project.urls]
+Homepage = "https://github.com/hanymindouud-cmyk/mcpvet"
+Repository = "https://github.com/hanymindouud-cmyk/mcpvet"
+Issues = "https://github.com/hanymindouud-cmyk/mcpvet/issues"
+Changelog = "https://github.com/hanymindouud-cmyk/mcpvet/blob/main/CHANGELOG.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mcpvet = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+mypy_path = "src"
+
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]

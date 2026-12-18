@@ -1,0 +1,51 @@
+name: "mcpvet Audit"
+description: "Run static security, schema contract, config hygiene, and token-budget checks on MCP servers and AI tools."
+branding:
+  icon: "shield"
+  color: "blue"
+
+inputs:
+  paths:
+    description: "Space-separated paths to scan"
+    required: false
+    default: "."
+  fail-on:
+    description: "Minimum severity to fail CI (critical, high, medium, low, info, none)"
+    required: false
+    default: "high"
+  format:
+    description: "Report format (terminal, json, markdown, sarif)"
+    required: false
+    default: "sarif"
+  output:
+    description: "Optional path to write report file"
+    required: false
+    default: "mcpvet-results.sarif"
+  disable:
+    description: "Comma-separated rule IDs to suppress"
+    required: false
+    default: ""
+
+runs:
+  using: "composite"
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+
+    - name: Install mcpvet
+      shell: bash
+      run: python -m pip install --no-cache-dir "${{ github.action_path }}"
+
+    - name: Run mcpvet check
+      shell: bash
+      run: |
+        ARGS=(check ${{ inputs.paths }} --format "${{ inputs.format }}" --fail-on "${{ inputs.fail-on }}")
+        if [ -n "${{ inputs.output }}" ]; then
+          ARGS+=(--output "${{ inputs.output }}")
+        fi
+        if [ -n "${{ inputs.disable }}" ]; then
+          ARGS+=(--disable "${{ inputs.disable }}")
+        fi
+        mcpvet "${ARGS[@]}"
